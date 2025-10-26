@@ -1,0 +1,78 @@
+{
+    "junuorgamer33@gmail.com": {
+        "name": "Alishan",
+        "Exercise": {
+            "Basics": false,
+            "String": true,
+            "Input Output": true,
+            "Fromatting": false,
+            "Conditional": false,
+            "List": false,
+            "Data Structure": false,
+            "Set": false,
+            "Dictionary": false,
+            "Loop": false,
+            "Function": false,
+            "File Handling": false,
+            "Exception": false,
+            "OOP": false,
+            "Library": false,
+            "Database": false,
+            "Proj_1": false,
+            "Proj_2": false
+        },
+        "Completed_exercise": [],
+        "Progress%": []
+    },
+    "mugiluffy@gmail.com": {
+        "name": "Ram",
+        "Exercise": {
+            "Basics": false,
+            "String": false,
+            "Input Output": false,
+            "Fromatting": false,
+            "Conditional": false,
+            "List": false,
+            "Data Structure": false,
+            "Set": false,
+            "Dictionary": false,
+            "Loop": false,
+            "Function": false,
+            "File Handling": false,
+            "Exception": false,
+            "OOP": false,
+            "Library": false,
+            "Database": false,
+            "Proj_1": false,
+            "Proj_2": false
+        },
+        "Completed_exercise": [],
+        "Progress%": []
+    },
+    "alishanchaudhary00@gmail.com": {
+        "name": "shreeya",
+        "Exercise": {
+            "Basics": false,
+            "String": false,
+            "Input Output": false,
+            "Fromatting": false,
+            "Conditional": false,
+            "List": false,
+            "Data Structure": false,
+            "Set": false,
+            "Dictionary": false,
+            "Loop": false,
+            "Function": false,
+            "File Handling": false,
+            "Exception": false,
+            "OOP": false,
+            "Library": false,
+            "Database": false,
+            "Proj_1": false,
+            "Proj_2": false,
+            "proj_3": false
+        },
+        "Completed_exercise": [],
+        "Progress%": []
+    }
+}

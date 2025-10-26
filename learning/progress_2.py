@@ -1,195 +1,186 @@
 import tkinter as tk
-import json,csv,smtplib,email
-from tkinter import messagebox
-from tkinter import ttk
-
+from tkinter import ttk, messagebox
+import json
 
 data_file = "students_details.json"
-exerciese = ['Basics','Sting Operations','Input/Output','Fromatting','Conditional','List','Data Structure','Set','Dictionary','Loop','Function','File Handling','Exception Handling','OOP','Project_1','Project_2']
-initial_data = {
-    "Name": [],
-    "Email Address": [],
-    "Progress%": [],
-    "Pending Exercise": [],
-    "Completed Exercise": []
-}
 
+window = tk.Tk()
+window.title("Treeview without Listbox")
 
+def refresh_tree():
+    for item in tree.get_children():
+        tree.delete(item)
 
-# def load_json():
-#     with open(data_file,'r') as file:
-#         data = json.load(file)
-#         return data
-    
-# def display_students_details():
-#     student_details = load_json()
-    
-#     if not student_details:
-#         return
-
-def hello():  
-    window = tk.Tk()
-    window.title("Progress Tracker")
-    window.geometry("800x600")
-
-    # heading_button = tk.Button(window, text="Student Names", font=("Helvetica", 16, "bold",), bg="red", relief="flat",fg='blue')
-    # heading_button.grid(row=0, column=0, pady=10)
-
-    # def enroll():
-    #     name_window = tk.Tk()
-    #     name_window.title("name")
-    #     name_window.geometry("300x300")
-    #     name = tk.Entry(name_window)
-    #     name.pack()
-        
-    #     def add_name():
-    #         with open(data_file,'r') as file:
-    #             data = json.load(file)
-                
-    #         data['Name'].append(name.get())
-            
-    #         with open(data_file,'w') as file:
-    #             json.dump(data,file)
-                
-    #     ok_button = tk.Button(name_window,text="Ok",command=add_name)
-    #     ok_button.pack()
-
-    #     name_window.mainloop()
-    
-    # enroll_button = tk.Button(window,text="Enroll Student",command=enroll)
-    # enroll_button.grid(row=0,column=0,padx=10,pady=10)
-
-
-    # edit_button = tk.Button(window,text="Edit Student")
-    # remove_button = tk.Button(window,text="Remove Student")
-    # check_button = tk.Button(window,text="Check Exercise")
-    # report_button = tk.Button(window,text="Send Report")
-    # csv_button = tk.Button(window,text="Import from CSV")
-    
-    # edit_button.grid(row=0,column=1,padx=10)
-    # remove_button.grid(row=0,column=2,padx=10)
-    # check_button.grid(row=0,column=3,padx=10)
-    # report_button.grid(row=0,column=4,padx=10)
-    # csv_button.grid(row=0,column=5,padx=10)
-
-
-
-    # name_label =tk.Label(window,text="Name")
-    # name_label.grid(row=1,column=0)
-
-
-    # def load_json():
-    #     with open(data_file,'r') as file:
-    #         data = json.load(file)
-    #         return data
-
-    with open(data_file,'r') as file:
+    with open(data_file, 'r') as file:
         data = json.load(file)
 
+    max_len = max(len(values) for values in data.values())
+    for key in data:
+        while len(data[key]) < max_len:
+            data[key].append("")
 
-    tree = ttk.Treeview(window, columns=("Name", "Age","Email Address","Progress(%)","Pending Exercise"), show="headings")
-    tree.heading("Name", text="name")
-    tree.heading("Age", text="Age")
+    for row in zip(*[data[key] for key in data.keys()]):
+        tree.insert("", "end", values=row)
 
-   
-    listbox = tk.Listbox(window, width=40, height=10)
-    listbox.pack(padx=20, pady=20)
+def enroll():
+    name_window = tk.Toplevel()
+    name_window.title("name")
+    name_window.geometry("300x300")
+    text = tk.Label(name_window, text="Enter Student Name")
+    text.pack()
+    name = tk.Entry(name_window)
+    name.pack()
 
-    for name in data["Name"]:
-        listbox.insert(tk.END,name)
+    def add_name():
+        with open(data_file, 'r') as file:
+            data = json.load(file)
 
-    tree.pack()
+        data['Name'].append(name.get())
 
+        with open(data_file, 'w') as file:
+            json.dump(data, file, indent=4)  # pretty print
 
-    # for name_index,name in enumerate(student_details['Name']): #enumerate() function is used to get both the index and the value of each element in a iterable./helps to track index
-    #     name_value = tk.Label(window,text=name)
-    #     name_value.grid(row=name_index+2,column=0,padx=10)
+        email_window = tk.Toplevel()
+        email_window.title("Email")
+        email_window.geometry("300x300")
+        email = tk.Entry(email_window)
+        email.pack()
+        name_window.destroy()
 
+        def add_email():
+            with open(data_file, "r") as file:
+                data = json.load(file)
 
-    # email_label = tk.Label(window,text="Email Address")
-    # email_label.grid(row=1,column=2,padx=10)
+            data["Email Address"].append(email.get())
 
-    # for email_index, email in enumerate(student_details['Email Address']):
-    #     email_value = tk.Label(window,text=email)
-    #     email_value.grid(row=email_index+2,column=2,padx=10)
+            with open(data_file, 'w') as file:
+                json.dump(data, file, indent=4)  # pretty print
+            email_window.destroy()
+            refresh_tree()
 
+        ok_button = tk.Button(email_window, text="Ok", command=add_email)
+        ok_button.pack()
 
-    # progress_label = tk.Label(window,text="Progress(%)")
-    # progress_label.grid(row=1,column=3,padx=10)
+    ok_button = tk.Button(name_window, text="Ok", command=add_name)
+    ok_button.pack()
 
-    # progress_value = tk.Label(window,text=int("2"))
-    # progress_value.grid(row=2,column=3,padx=10)   
+enroll_button = tk.Button(window, text="Enroll Student", command=enroll)
+enroll_button.grid(row=0, column=0, padx=10, pady=10)
 
-    # pending_exercise_label = tk.Label(window,text="Pending Exercise")
-    # pending_exercise_label.grid(row=1,column=4,padx=30)
+def edit():
+    select = tree.focus()
+    if not select:
+        messagebox.showwarning("No selection", "Please select an item to edit!!!")
+        return
+    value = tree.item(select, 'values')
 
-    # pending_exercise_value = tk.Label(window,text="")
-    # pending_exercise_value.grid(row=2,column=4,padx=30)
+    name_edit = tk.Toplevel()
+    name_edit.title("Edit Name")
+    name_edit.geometry("300x300")
+    text = tk.Label(name_edit, text="Edit Student Name")
+    text.pack()
 
+    name_index = headings.index("Name")
+    name = tk.Entry(name_edit)
+    name.insert(0, value[name_index])
+    name.pack()
 
-    # completed_exercise_label = tk.Label(window,text="Completed Exercise")
-    # completed_exercise_label.grid(row=1,column=5,padx=30)
+    def edit_name():
+        new_name = name.get()
 
-    # completed_exercise_value = tk.Label(window,text="")
-    # completed_exercise_value.grid(row=2,column=5,padx=30)
+        item_index = tree.index(select)
 
+        with open(data_file, 'r') as file:
+            data = json.load(file)
 
-    
-    window.mainloop()
+        data["Name"][item_index] = new_name
 
-hello()
+        with open(data_file, 'w') as file:
+            json.dump(data, file, indent=4)  
 
+        name_edit.destroy()
+        refresh_tree()
 
+        email_window = tk.Toplevel()
+        email_window.title("Email")
+        email_window.geometry("300x300")
+        text = tk.Label(email_window, text="Enter Student's Email")
+        text.pack()
+        email_index = headings.index("Email Address")
+        email = tk.Entry(email_window)
+        email.insert(0, value[email_index])
+        email.pack()
 
+        def edit_email():
+            new_email = email.get()
 
+            with open(data_file, 'r') as file:
+                data = json.load(file)
 
+            data["Email Address"][item_index] = new_email
 
+            with open(data_file, 'w') as file:
+                json.dump(data, file, indent=4)  
 
+            email_window.destroy()
+            refresh_tree()
 
+        ok_button = tk.Button(email_window, text="ok", command=edit_email)
+        ok_button.pack()
 
+    ok_button = tk.Button(name_edit, text="ok", command=edit_name)
+    ok_button.pack()
 
+edit_button = tk.Button(window, text="Edit Student", command=edit)
+edit_button.grid(row=0, column=1, padx=10, pady=10)
 
+def remove():
+    selected_item = tree.selection()
+    if selected_item:
+        item = tree.item(selected_item)
+        name = item['values'][0]
+        email = item['values'][1]
 
+        with open(data_file, 'r') as file:
+            data = json.load(file)
 
+        index_to_remove = None
+        for i, (n, e) in enumerate(zip(data["Name"], data["Email Address"])):
+            if n == name and e == email:
+                index_to_remove = i
+                break
 
+        if index_to_remove is not None:
+            data["Name"].pop(index_to_remove)
+            data["Email Address"].pop(index_to_remove)
 
+            with open(data_file, "w") as file:
+                json.dump(data, file, indent=4)  
 
+    refresh_tree()
 
+remove_button = tk.Button(window, text="Remove Student", command=remove)
+remove_button.grid(row=0, column=2, padx=10, pady=10)
 
+with open(data_file, 'r') as file:
+    data = json.load(file)
 
+headings = list(data.keys())
 
+max_len = max(len(values) for values in data.values())
 
+for key in data:
+    while len(data[key]) < max_len:
+        data[key].append("")
 
+tree = ttk.Treeview(window, columns=headings, show="headings")
+for heading in headings:
+    tree.heading(heading, text=heading)
+    tree.column(heading, width=150, anchor="center")
 
+for row in zip(*[data[key] for key in headings]):
+    tree.insert("", "end", values=row)
 
+tree.grid()
 
-
-
-
-
-
-
-
-
-
-# headers = ["SN","Name","Email Address","Progress%","Pending Exercise","Completed Exercise"]
-# initial_data = {
-#     "Name": [],
-#     "Email Address": [],
-#     "Progress%": [],
-#     "Pending Exercise": [exerciese],
-#     "Completed Exercise": []
-# }
-
-
-# with open(data_file,'w') as json_file:
-#     json.dump(initial_data,json_file)
-
-# with open(data_file,'r') as file:
-#     data = json.load(file)
-
-# data['Name'].append("alishan")
-
-
-# with open(data_file,'w') as file:
-#     json.dump(data,file)
+window.mainloop()
